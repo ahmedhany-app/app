@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حسابي">
+<title>حسابي</title>
+<style>
+  :root{
+    --bg:#f4f6f5; --card:#ffffff; --ink:#12211f; --muted:#5d716d; --line:#dbe4e1;
+    --brand:#0f766e; --brand-ink:#ffffff; --sale:#0f766e; --buy:#b45309; --exp:#b91c1c;
+    --warn:#b45309; --warn-bg:#fef3c7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:17px; line-height:1.5;
+    -webkit-text-size-adjust:100%;
+    padding:14px 12px 40px;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 2px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+  .stat .k{color:var(--muted);font-size:13px}
+  .stat .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+  .stat.net{grid-column:1 / -1}
+  .stat.net .v{font-size:32px}
+  .neg{color:var(--exp)}
+  .pos{color:var(--brand)}
+  h2{font-size:17px;margin:0 0 10px}
+  label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+  input,button{font-family:inherit;font-size:17px}
+  input[type=text],input[type=password],input[type=email]{
+    width:100%;padding:13px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+  }
+  input:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .kinds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .kind{
+    padding:14px 6px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+    font-weight:600;
+  }
+  .kind[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{
+    width:100%;padding:16px;border:0;border-radius:14px;background:var(--brand);color:var(--brand-ink);
+    font-weight:700;font-size:18px;margin-top:14px;
+  }
+  .btn:disabled{opacity:.6}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .link{background:none;border:0;color:var(--muted);font-size:14px;text-decoration:underline;padding:8px 0}
+  .toggle{width:100%;text-align:right;background:none;border:0;color:var(--brand);font-size:15px;padding:10px 0 0}
+  .items{list-style:none;margin:0;padding:0}
+  .item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+  .item:first-child{border-top:0}
+  .item .grow{flex:1;min-width:0}
+  .item .name{font-weight:600;word-break:break-word}
+  .item .meta{color:var(--muted);font-size:14px;margin-top:2px}
+  .item .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+  .chip.s{background:#ccfbf1;color:#115e59}
+  .chip.p{background:#fef3c7;color:#92400e}
+  .chip.e{background:#fee2e2;color:#991b1b}
+  .del{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--exp);font-size:15px}
+  .flag{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:6px 9px;font-size:13px;margin-top:6px}
+  .empty{color:var(--muted);text-align:center;padding:16px 0}
+  .banner{background:#fee2e2;color:#991b1b;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+  .ok{background:#ccfbf1;color:#115e59;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+  .buckets{display:flex;gap:8px;margin:0 0 10px}
+  .buckets button{flex:1;padding:11px 4px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  .buckets button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  .bucket{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+  .bucket:first-child{border-top:0}
+  .bucket .lbl{color:var(--muted)}
+  .num{font-variant-numeric:tabular-nums}
+  .hide{display:none !important}
+  .topline{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="login" class="hide">
+    <h1>حسابي</h1>
+    <p class="sub">سجّل دخولك عشان تشوف أرقامك من أي تليفون.</p>
+    <div class="card">
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" inputmode="email" autocomplete="username" dir="ltr" placeholder="name@example.com">
+      <label for="pass">كلمة السر</label>
+      <input id="pass" type="password" autocomplete="current-password" dir="ltr">
+      <button id="loginBtn" class="btn">دخول</button>
+      <div id="loginMsg" class="banner hide" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="topline">
+      <div>
+        <h1>حسابي</h1>
+        <p class="sub" id="whoami">المبيعات والمصروفات</p>
+      </div>
+      <button id="outBtn" class="link">خروج</button>
+    </div>
+
+    <div id="msg" class="banner hide"></div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">المبيعات</div><div class="v num" id="sSales">0</div></div>
+      <div class="stat"><div class="k">المشتريات</div><div class="v num" id="sBuys">0</div></div>
+      <div class="stat"><div class="k">المصروفات</div><div class="v num" id="sExp">0</div></div>
+      <div class="stat net"><div class="k" id="netLabel">المكسب</div><div class="v num" id="sNet">0</div></div>
+    </div>
+
+    <div class="card">
+      <h2>سجّل حركة</h2>
+      <div class="kinds" role="group" aria-label="نوع الحركة">
+        <button class="kind" data-kind="s" aria-pressed="true">بيعة</button>
+        <button class="kind" data-kind="p" aria-pressed="false">شراء</button>
+        <button class="kind" data-kind="e" aria-pressed="false">مصروف</button>
+      </div>
+
+      <label for="name">اسم الحاجة</label>
+      <input id="name" type="text" list="names" autocomplete="off" placeholder="مثال: عطر مسك ٥٠ مل">
+      <datalist id="names"></datalist>
+
+      <div class="row">
+        <div>
+          <label for="qty">الكمية</label>
+          <input id="qty" type="text" inputmode="decimal" value="1">
+        </div>
+        <div>
+          <label for="price" id="priceLabel">سعر الوحدة</label>
+          <input id="price" type="text" inputmode="decimal" placeholder="0.00">
+        </div>
+      </div>
+
+      <button id="rangeToggle" class="toggle" type="button">حدود السعر (اختياري)</button>
+      <div id="rangeBox" class="hide">
+        <div class="row">
+          <div>
+            <label for="pmin">أقل سعر</label>
+            <input id="pmin" type="text" inputmode="decimal">
+          </div>
+          <div>
+            <label for="pmax">أعلى سعر</label>
+            <input id="pmax" type="text" inputmode="decimal">
+          </div>
+        </div>
+      </div>
+
+      <button id="saveBtn" class="btn">سجّل</button>
+    </div>
+
+    <div class="card">
+      <div class="topline">
+        <h2>الحركات</h2>
+        <button id="refreshBtn" class="link">تحديث</button>
+      </div>
+      <ul id="items" class="items"></ul>
+      <div id="itemsEmpty" class="empty">لسه مفيش حاجة مسجلة.</div>
+    </div>
+
+    <div class="card">
+      <h2>الأرقام</h2>
+      <div class="buckets" role="group" aria-label="تجميع الأرقام">
+        <button data-group="hour" aria-pressed="false">بالساعة</button>
+        <button data-group="day" aria-pressed="true">باليوم</button>
+        <button data-group="month" aria-pressed="false">بالشهر</button>
+      </div>
+      <div id="buckets"></div>
+      <div id="bucketsEmpty" class="empty">مفيش أرقام في الفترة دي.</div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var API = "https://rlfjnjqanmgjbspodxag.supabase.co";
+  var KEY = "sb_publishable_ViYyw-HOAEjs7ALM63Z7cQ_uex6LjfR";
+  var SESSION_KEY = "ahmed-sales-session-v1";
+  var KIND_LABEL = { s: "بيعة", p: "شراء", e: "مصروف" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { kind: "s", group: "day", rows: [], session: null, busy: false };
+
+  function normalize(input) {
+    if (input == null) return "";
+    var s = String(input);
+    s = s.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+    s = s.replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+    s = s.replace(/\u066B/g, ".").replace(/[\u066C,\s]/g, "");
+    return s;
+  }
+  function parseP(str) {
+    var s = normalize(str);
+    if (!s) return null;
+    var m = s.match(/^-?\d+(\.\d+)?$/);
+    if (!m) return null;
+    var v = Number(s);
+    if (!isFinite(v)) return null;
+    return Math.round(v * 100);
+  }
+  function parseQty(str) {
+    var s = normalize(str);
+    if (!s) return null;
+    var v = Number(s);
+    if (!isFinite(v) || v <= 0) return null;
+    return Math.round(v * 1000) / 1000;
+  }
+  function fmtP(piastres) {
+    var v = (Number(piastres) || 0) / 100;
+    return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(v);
+  }
+  function lineTotal(row) { return Math.round(Number(row.price) * Number(row.qty)); }
+
+  function loadSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.access_token || !s.refresh_token) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function saveSession(s) {
+    try {
+      if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else localStorage.removeItem(SESSION_KEY);
+    } catch (e) {}
+  }
+  function tokenValid(s) {
+    if (!s || !s.expires_at) return false;
+    return Date.now() < (s.expires_at * 1000 - 60000);
+  }
+  function signIn(email, password) {
+    return fetch(API + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { "apikey": KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (res) {
+      return res.json().then(function (body) { return { ok: res.ok, body: body }; });
+    });
+  }
+  function refreshSession(s) {
+    return fetch(API + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { "apikey": KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    }).then(function (res) {
+      return res.json().then(function (body) { return { ok: res.ok, body: body }; });
+    });
+  }
+  function storeTokenResponse(body) {
+    var s = {
+      access_token: body.access_token,
+      refresh_token: body.refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + (body.expires_in || 3600),
+      email: (body.user && body.user.email) || ""
+    };
+    state.session = s;
+    saveSession(s);
+    return s;
+  }
+  function ensureToken() {
+    if (!state.session) return Promise.reject(new Error("no session"));
+    if (tokenValid(state.session)) return Promise.resolve(state.session.access_token);
+    return refreshSession(state.session).then(function (r) {
+      if (!r.ok || !r.body.access_token) throw new Error("session expired");
+      storeTokenResponse(r.body);
+      return state.session.access_token;
+    });
+  }
+
+  function apiFetch(path, options) {
+    options = options || {};
+    return ensureToken().then(function (token) {
+      var headers = {
+        "apikey": KEY,
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+      };
+      if (options.headers) for (var k in options.headers) headers[k] = options.headers[k];
+      return fetch(API + path, { method: options.method || "GET", headers: headers, body: options.body });
+    });
+  }
+  function fetchRows() {
+    return apiFetch("/rest/v1/entries?select=*&order=created_at.desc&limit=500").then(function (res) {
+      if (res.status === 401) throw new Error("auth");
+      return res.json().then(function (body) {
+        if (!res.ok) throw new Error((body && body.message) || "load failed");
+        return body;
+      });
+    });
+  }
+  function insertRow(payload) {
+    return apiFetch("/rest/v1/entries", {
+      method: "POST",
+      headers: { "Prefer": "return=representation" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().then(function (body) {
+        if (!res.ok) throw new Error((body && body.message) || "insert failed");
+        return Array.isArray(body) ? body[0] : body;
+      });
+    });
+  }
+  function deleteRow(id) {
+    return apiFetch("/rest/v1/entries?id=eq." + encodeURIComponent(id), { method: "DELETE" }).then(function (res) {
+      if (!res.ok) throw new Error("delete failed");
+      return true;
+    });
+  }
+
+  function showMsg(text, kind) {
+    var el = $("msg");
+    if (!text) { el.className = "banner hide"; el.textContent = ""; return; }
+    el.className = (kind === "ok" ? "ok" : "banner");
+    el.textContent = text;
+  }
+  function showLoginMsg(text) {
+    var el = $("loginMsg");
+    if (!text) { el.className = "banner hide"; el.textContent = ""; return; }
+    el.className = "banner";
+    el.textContent = text;
+  }
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function hourLabel(d) { return pad(d.getHours()) + ":00"; }
+  function dayLabel(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function monthLabel(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1); }
+  function bucketKey(d, group) {
+    if (group === "hour") return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + hourLabel(d);
+    if (group === "month") return monthLabel(d);
+    return dayLabel(d);
+  }
+
+  function renderStats() {
+    var sales = 0, buys = 0, exp = 0;
+    state.rows.forEach(function (r) {
+      var t = lineTotal(r);
+      if (r.kind === "s") sales += t;
+      else if (r.kind === "p") buys += t;
+      else exp += t;
+    });
+    var net = sales - buys - exp;
+    $("sSales").textContent = fmtP(sales);
+    $("sBuys").textContent = fmtP(buys);
+    $("sExp").textContent = fmtP(exp);
+    var netEl = $("sNet");
+    netEl.textContent = fmtP(Math.abs(net));
+    netEl.className = "v num " + (net < 0 ? "neg" : "pos");
+    $("netLabel").textContent = net < 0 ? "الخسارة" : "المكسب";
+  }
+
+  function renderNames() {
+    var seen = {}, list = [];
+    state.rows.forEach(function (r) {
+      if (!seen[r.name]) { seen[r.name] = true; list.push(r.name); }
+    });
+    var dl = $("names");
+    dl.innerHTML = "";
+    list.slice(0, 40).forEach(function (n) {
+      var o = document.createElement("option");
+      o.value = n;
+      dl.appendChild(o);
+    });
+  }
+
+  function renderItems() {
+    var ul = $("items");
+    ul.innerHTML = "";
+    if (!state.rows.length) { $("itemsEmpty").classList.remove("hide"); return; }
+    $("itemsEmpty").classList.add("hide");
+    state.rows.forEach(function (r) {
+      var li = document.createElement("li");
+      li.className = "item";
+
+      var grow = document.createElement("div");
+      grow.className = "grow";
+
+      var name = document.createElement("div");
+      name.className = "name";
+      name.textContent = r.name;
+      var chip = document.createElement("span");
+      chip.className = "chip " + r.kind;
+      chip.textContent = KIND_LABEL[r.kind] || "";
+      name.appendChild(chip);
+
+      var meta = document.createElement("div");
+      meta.className = "meta";
+      var d = new Date(r.created_at);
+      meta.textContent = (Number(r.qty) === 1 ? "" : "الكمية " + r.qty + " × ") + fmtP(r.price) + " ج.م · " + dayLabel(d) + " " + hourLabel(d);
+
+      grow.appendChild(name);
+      grow.appendChild(meta);
+
+      var minP = r.min_price == null ? null : Number(r.min_price);
+      var maxP = r.max_price == null ? null : Number(r.max_price);
+      if ((minP != null && Number(r.price) < minP) || (maxP != null && Number(r.price) > maxP)) {
+        var flag = document.createElement("div");
+        flag.className = "flag";
+        flag.textContent = "السعر بره الحدود: " + (minP != null ? fmtP(minP) : "?") + " إلى " + (maxP != null ? fmtP(maxP) : "?") + " ج.م";
+        grow.appendChild(flag);
+      }
+
+      var amt = document.createElement("div");
+      amt.className = "amt num";
+      amt.textContent = fmtP(lineTotal(r));
+
+      var del = document.createElement("button");
+      del.className = "del";
+      del.type = "button";
+      del.textContent = "حذف";
+      del.addEventListener("click", function () { onDelete(r); });
+
+      li.appendChild(grow);
+      li.appendChild(amt);
+      li.appendChild(del);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderBuckets() {
+    var map = {}, order = [];
+    state.rows.forEach(function (r) {
+      var d = new Date(r.created_at);
+      var key = bucketKey(d, state.group);
+      if (!map[key]) { map[key] = { key: key, count: 0, sales: 0, out: 0 }; order.push(key); }
+      var b = map[key];
+      b.count += 1;
+      if (r.kind === "s") b.sales += lineTotal(r);
+      var minP = r.min_price == null ? null : Number(r.min_price);
+      var maxP = r.max_price == null ? null : Number(r.max_price);
+      if ((minP != null && Number(r.price) < minP) || (maxP != null && Number(r.price) > maxP)) b.out += lineTotal(r);
+    });
+    order.sort(function (a, b) { return a < b ? 1 : a > b ? -1 : 0; });
+
+    var box = $("buckets");
+    box.innerHTML = "";
+    if (!order.length) { $("bucketsEmpty").classList.remove("hide"); return; }
+    $("bucketsEmpty").classList.add("hide");
+    order.slice(0, 60).forEach(function (key) {
+      var b = map[key];
+      var row = document.createElement("div");
+      row.className = "bucket";
+      var lbl = document.createElement("div");
+      lbl.className = "lbl";
+      lbl.textContent = key + " · " + b.count + " حركة";
+      var val = document.createElement("div");
+      val.className = "num";
+      val.textContent = "مبيعات " + fmtP(b.sales) + (b.out ? " · خارج " + fmtP(b.out) : "");
+      row.appendChild(lbl);
+      row.appendChild(val);
+      box.appendChild(row);
+    });
+  }
+
+  function renderAll() { renderStats(); renderNames(); renderItems(); renderBuckets(); }
+
+  function loadRows() {
+    showMsg("");
+    return fetchRows().then(function (rows) {
+      state.rows = rows || [];
+      renderAll();
+    }).catch(function (err) {
+      if (String(err.message) === "auth") { signOut(); return; }
+      showMsg("مش قادر أجيب الأرقام دلوقتي. اتأكد من النت وجرّب تحديث.", "err");
+    });
+  }
+
+  function onSave() {
+    if (state.busy) return;
+    var name = $("name").value.trim();
+    var qty = parseQty($("qty").value);
+    var price = parseP($("price").value);
+    var minP = parseP($("pmin").value);
+    var maxP = parseP($("pmax").value);
+
+    if (!name) { showMsg("اكتب اسم الحاجة الأول.", "err"); $("name").focus(); return; }
+    if (qty == null) { showMsg("الكمية لازم تكون رقم أكبر من صفر.", "err"); $("qty").focus(); return; }
+    if (price == null || price <= 0) { showMsg("اكتب السعر صح، مثلاً 12.50", "err"); $("price").focus(); return; }
+    if (minP != null && maxP != null && minP > maxP) { showMsg("أقل سعر أكبر من أعلى سعر.", "err"); return; }
+
+    var payload = { kind: state.kind, name: name, qty: qty, price: price };
+    if (minP != null) payload.min_price = minP;
+    if (maxP != null) payload.max_price = maxP;
+
+    state.busy = true;
+    $("saveBtn").disabled = true;
+    $("saveBtn").textContent = "بيتحفظ…";
+
+    insertRow(payload).then(function (row) {
+      state.rows.unshift(row);
+      renderAll();
+      $("name").value = "";
+      $("price").value = "";
+      $("qty").value = "1";
+      $("pmin").value = "";
+      $("pmax").value = "";
+      showMsg("اتسجلت.", "ok");
+      setTimeout(function () { showMsg(""); }, 2500);
+    }).catch(function () {
+      showMsg("مش اتحفظت. اتأكد من النت وجرّب تاني.", "err");
+    }).then(function () {
+      state.busy = false;
+      $("saveBtn").disabled = false;
+      $("saveBtn").textContent = "سجّل";
+    });
+  }
+
+  function onDelete(row) {
+    if (!confirm("تحذف الحركة دي؟")) return;
+    deleteRow(row.id).then(function () {
+      state.rows = state.rows.filter(function (r) { return r.id !== row.id; });
+      renderAll();
+      showMsg("اتحذفت.", "ok");
+      setTimeout(function () { showMsg(""); }, 2000);
+    }).catch(function () {
+      showMsg("مش عارف أحذفها دلوقتي. جرّب تاني.", "err");
+    });
+  }
+
+  function prefillRange() {
+    var name = $("name").value.trim();
+    if (!name) return;
+    for (var i = 0; i < state.rows.length; i++) {
+      var r = state.rows[i];
+      if (r.name === name && (r.min_price != null || r.max_price != null)) {
+        $("pmin").value = r.min_price != null ? fmtP(r.min_price) : "";
+        $("pmax").value = r.max_price != null ? fmtP(r.max_price) : "";
+        return;
+      }
+    }
+  }
+
+  function setKind(kind) {
+    state.kind = kind;
+    var btns = document.querySelectorAll(".kind");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-kind") === kind ? "true" : "false");
+    }
+    $("priceLabel").textContent = kind === "s" ? "سعر الوحدة" : "المبلغ";
+  }
+
+  function setGroup(group) {
+    state.group = group;
+    var btns = document.querySelectorAll(".buckets button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-group") === group ? "true" : "false");
+    }
+    renderBuckets();
+  }
+
+  function showApp() {
+    $("login").classList.add("hide");
+    $("app").classList.remove("hide");
+    $("whoami").textContent = state.session && state.session.email ? state.session.email : "المبيعات والمصروفات";
+    setKind("s");
+    setGroup("day");
+    loadRows();
+  }
+
+  function showLogin() {
+    $("app").classList.add("hide");
+    $("login").classList.remove("hide");
+  }
+
+  function signOut() {
+    state.session = null;
+    state.rows = [];
+    saveSession(null);
+    showLogin();
+  }
+
+  $("loginBtn").addEventListener("click", function () {
+    var email = $("email").value.trim();
+    var pass = $("pass").value;
+    if (!email || !pass) { showLoginMsg("اكتب البريد وكلمة السر."); return; }
+    $("loginBtn").disabled = true;
+    showLoginMsg("");
+    signIn(email, pass).then(function (r) {
+      if (!r.ok || !r.body.access_token) {
+        showLoginMsg("البريد أو كلمة السر غلط. جرّب تاني.");
+        return;
+      }
+      storeTokenResponse(r.body);
+      $("pass").value = "";
+      showApp();
+    }).catch(function () {
+      showLoginMsg("مش قادر أوصل للنت. جرّب تاني.");
+    }).then(function () {
+      $("loginBtn").disabled = false;
+    });
+  });
+
+  $("pass").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("loginBtn").click(); }
+  });
+
+  $("outBtn").addEventListener("click", signOut);
+  $("saveBtn").addEventListener("click", onSave);
+  $("refreshBtn").addEventListener("click", loadRows);
+  $("name").addEventListener("change", prefillRange);
+  $("name").addEventListener("blur", prefillRange);
+  $("name").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("qty").focus(); }
+  });
+  $("qty").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("price").focus(); }
+  });
+  $("price").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); onSave(); }
+  });
+
+  $("rangeToggle").addEventListener("click", function () {
+    var box = $("rangeBox");
+    box.classList.toggle("hide");
+    $("rangeToggle").textContent = box.classList.contains("hide") ? "حدود السعر (اختياري)" : "إخفاء حدود السعر";
+  });
+
+  var kindBtns = document.querySelectorAll(".kind");
+  for (var i = 0; i < kindBtns.length; i++) {
+    kindBtns[i].addEventListener("click", function () { setKind(this.getAttribute("data-kind")); });
+  }
+  var groupBtns = document.querySelectorAll(".buckets button");
+  for (var j = 0; j < groupBtns.length; j++) {
+    groupBtns[j].addEventListener("click", function () { setGroup(this.getAttribute("data-group")); });
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && state.session && !$("app").classList.contains("hide")) loadRows();
+  });
+
+  var saved = loadSession();
+  if (saved) {
+    state.session = saved;
+    if (!tokenValid(saved)) {
+      refreshSession(saved).then(function (r) {
+        if (r.ok && r.body.access_token) { storeTokenResponse(r.body); showApp(); }
+        else { signOut(); }
+      }).catch(function () { showApp(); });
+    } else {
+      showApp();
+    }
+  } else {
+    showLogin();
+  }
+})();
+</script>
+</body>
+</html>
