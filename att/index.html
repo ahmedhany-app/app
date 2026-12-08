@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>حضور</title>
+<style>
+  :root{
+    --bg:#f4f6f5; --card:#fff; --ink:#12211f; --muted:#5d716d; --line:#dbe4e1;
+    --brand:#0f766e; --brand-d:#0b5f59; --green:#15803d; --red:#b91c1c; --amber:#b45309;
+    --amber-bg:#fef3c7; --red-bg:#fee2e2; --green-bg:#dcfce7;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%;padding:14px 12px 96px}
+  .wrap{max-width:560px;margin:0 auto}
+  h1{font-size:26px;margin:0}
+  h2{font-size:19px;margin:18px 0 8px}
+  .sub{color:var(--muted);font-size:14px;margin:2px 0 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+  .row{display:flex;align-items:center;gap:10px}
+  .between{justify-content:space-between}
+  .big{display:block;width:100%;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:700;
+    color:#fff;background:var(--brand);margin:10px 0;cursor:pointer;font-family:inherit}
+  .big:active{transform:scale(.99)}
+  .big.green{background:var(--green)}
+  .big.red{background:var(--red)}
+  .big.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+  .big[disabled]{opacity:.55}
+  .btn{border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:600;background:var(--brand);color:#fff;font-family:inherit;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn.small{padding:8px 12px;font-size:14px;border-radius:10px}
+  .btn.red{background:var(--red)}
+  .btn.green{background:var(--green)}
+  input,textarea,select{width:100%;font-family:inherit;font-size:18px;padding:13px;border:1px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink)}
+  label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+  .pin{font-size:30px;letter-spacing:10px;text-align:center;font-weight:700;direction:ltr}
+  .hero{text-align:center;padding:22px 0 10px}
+  .hero .logo{font-size:34px;font-weight:800;color:var(--brand);letter-spacing:-.5px}
+  .name-row{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid var(--line);
+    background:#fff;border-radius:14px;padding:14px;margin:0 0 8px;font-size:18px;font-family:inherit;color:var(--ink);cursor:pointer;text-align:right}
+  .name-row small{color:var(--muted);font-size:13px;display:block}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .stat .k{font-size:13px;color:var(--muted)}
+  .stat .v{font-size:24px;font-weight:800;margin-top:2px}
+  .stat .v small{font-size:13px;font-weight:600;color:var(--muted)}
+  .status{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px;text-align:center}
+  .status .st{font-size:15px;color:var(--muted)}
+  .status .clock{font-size:30px;font-weight:800;margin:4px 0}
+  .alert{background:var(--amber-bg);border:1px solid #fcd34d;color:#7c2d12;border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 8px}
+  .alert.red{background:var(--red-bg);border-color:#fca5a5;color:#7f1d1d}
+  .alert.green{background:var(--green-bg);border-color:#86efac;color:#14532d}
+  .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 8px}
+  .item .t{font-weight:700}
+  .item .m{font-size:13px;color:var(--muted)}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--green-bg);color:#14532d}
+  .pill.warn{background:var(--amber-bg);color:#7c2d12}
+  .pill.red{background:var(--red-bg);color:#7f1d1d}
+  .pill.grey{background:#eef2f1;color:var(--muted)}
+  .nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+  .nav button{flex:1;border:0;background:transparent;font-family:inherit;font-size:12px;color:var(--muted);
+    padding:6px 2px;font-weight:700;cursor:pointer}
+  .nav button b{display:block;font-size:20px;line-height:1.1}
+  .nav button.on{color:var(--brand)}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .top .t{font-size:19px;font-weight:800}
+  .muted{color:var(--muted);font-size:13px}
+  .note{color:var(--muted);font-size:13px;margin:10px 0 0}
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:40}
+  .sheet .in{background:#fff;width:100%;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+  .sheet h3{margin:0 0 8px;font-size:19px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .toast{position:fixed;bottom:86px;right:12px;left:12px;background:#12211f;color:#fff;padding:12px 14px;
+    border-radius:12px;font-size:15px;z-index:60;text-align:center}
+  .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;
+    border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-left:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://rlfjnjqanmgjbspodxag.supabase.co";
+  var KEY = "sb_publishable_ViYyw-HOAEjs7ALM63Z7cQ_uex6LjfR";
+  var RID = "a0000000-0000-4000-8000-000000000001";
+  var LS_EMP = "att_emp_v1", LS_OWN = "att_own_v1";
+
+  var S = {
+    screen: "home",
+    emps: null,
+    emp: null,          // {id, name, pin}
+    empState: null,
+    own: null,          // owner pin
+    ownState: null,
+    tab: "now",
+    busy: false,
+    banner: null,
+    sheet: null,
+    toast: null,
+    lastPing: 0
+  };
+
+  var app = document.getElementById("app");
+
+  /* ---------- helpers ---------- */
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+
+  function money(cents){
+    var v = (Number(cents)||0)/100;
+    var s = v.toLocaleString("en-US",{maximumFractionDigits:2,minimumFractionDigits:0});
+    return s + " ج.م";
+  }
+  function hm(min){
+    min = Math.max(0, Math.round(Number(min)||0));
+    var h = Math.floor(min/60), m = min%60;
+    if (h === 0) return m + " د";
+    return h + " س" + (m ? " " + m + " د" : "");
+  }
+  function clock(iso){
+    if (!iso) return "";
+    try{
+      return new Date(iso).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit",hour12:true,timeZone:"Africa/Cairo"});
+    }catch(e){ return ""; }
+  }
+  function ago(iso){
+    if (!iso) return "";
+    var d = Math.floor((Date.now() - new Date(iso).getTime())/60000);
+    if (d < 1) return "دلوقتي";
+    if (d < 60) return "من " + d + " دقيقة";
+    var h = Math.floor(d/60);
+    if (h < 24) return "من " + h + " ساعة";
+    return "من " + Math.floor(h/24) + " يوم";
+  }
+  function todayName(){
+    try{ return new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",timeZone:"Africa/Cairo"}); }
+    catch(e){ return ""; }
+  }
+
+  function toast(msg){
+    S.toast = msg;
+    render();
+    setTimeout(function(){ if (S.toast === msg){ S.toast = null; render(); } }, 3200);
+  }
+
+  function rpc(fn, args){
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 20000);
+    return fetch(API + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(args || {}),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      clearTimeout(timer);
+      if (!res.ok){
+        return res.text().then(function(t){ throw new Error("HTTP " + res.status + " " + t.slice(0,120)); });
+      }
+      return res.json();
+    }, function(err){
+      clearTimeout(timer);
+      throw new Error("net");
+    });
+  }
+
+  function getPos(){
+    return new Promise(function(resolve, reject){
+      if (!navigator.geolocation) return reject({ code: -1 });
+      navigator.geolocation.getCurrentPosition(
+        function(p){ resolve({ lat: p.coords.latitude, lon: p.coords.longitude, acc: Math.round(p.coords.accuracy||0) }); },
+        function(e){ reject(e); },
+        { enableHighAccuracy: true, timeout: 25000, maximumAge: 0 }
+      );
+    });
+  }
+  function geoMsg(e){
+    var c = e && e.code;
+    if (c === 1) return "المتصفح مش مسموح له يعرف مكانك. افتح إعدادات الكروم، واسمح للموقع ده بالوصول لمكانك، وجرب تاني.";
+    if (c === 2) return "مش لاقي إشارة مكان. اتأكد إن الـ GPS شغال وخرجك مكان مفتوح وجرب تاني.";
+    if (c === 3) return "خد وقت طويل في تحديد مكانك. جرب تاني واستنى ثانية.";
+    return "مش عارف أحدد مكانك دلوقتي. جرب تاني.";
+  }
+
+  function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+  function load(key){ try{ var r = localStorage.getItem(key); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+  function drop(key){ try{ localStorage.removeItem(key); }catch(e){} }
+
+  /* ---------- app actions ---------- */
+  function go(screen){ S.screen = screen; S.banner = null; render(); }
+
+  function openEmployeePick(){
+    go("empPick");
+    if (S.emps) return;
+    rpc("att_list_employees", { p_rest: RID }).then(function(list){
+      S.emps = list || [];
+      if (S.screen === "empPick") render();
+    }, function(){ toast("مفيش نت. جرب تاني."); });
+  }
+
+  function empLogin(id, name, pin){
+    S.busy = true; S.banner = null; render();
+    rpc("att_emp_state", { p_rest: RID, p_emp: id, p_pin: pin }).then(function(st){
+      S.busy = false;
+      if (!st || !st.ok){ S.banner = "الرقم السري غلط. جرب تاني."; render(); return; }
+      S.emp = { id: id, name: st.name, pin: pin };
+      S.empState = st;
+      save(LS_EMP, { id: id, pin: pin });
+      go("emp");
+      startPing();
+    }, function(){ S.busy = false; toast("مفيش نت. جرب تاني."); });
+  }
+
+  function refreshEmp(){
+    if (!S.emp) return;
+    rpc("att_emp_state", { p_rest: RID, p_emp: S.emp.id, p_pin: S.emp.pin }).then(function(st){
+      if (st && st.ok){ S.empState = st; render(); }
+      else { S.emp = null; S.empState = null; drop(LS_EMP); go("home"); toast("الرقم السري اتغير. ادخل تاني."); }
+    }, function(){});
+  }
+
+  function doCheckIn(){
+    if (S.busy) return;
+    S.busy = true; S.banner = null; render();
+    getPos().then(function(p){
+      return rpc("att_check_in", { p_rest: RID, p_emp: S.emp.id, p_pin: S.emp.pin, p_lat: p.lat, p_lon: p.lon });
+    }).then(function(r){
+      S.busy = false;
+      if (!r || !r.ok){
+        if (r && r.error === "far") S.banner = { kind:"red", text:"إنت بعيد عن المطعم بحوالي " + r.distance_m + " متر. لازم تكون جوه " + r.radius_m + " متر عشان تسجل حضور." };
+        else if (r && r.error === "no_place") S.banner = { kind:"red", text:"صاحب المطعم لسه محددش مكان المطعم على الخريطة." };
+        else if (r && r.error === "bad") S.banner = { kind:"red", text:"الرقم السري غلط." };
+        else S.banner = { kind:"red", text:"مش عارف أسجل الحضور دلوقتي. جرب تاني." };
+        render(); return;
+      }
+      if (r.state) S.empState = r.state;
+      if (r.already) toast("إنت مسجل حضور بالفعل.");
+      else if (r.late) toast("تم تسجيل الحضور، بس إنت متأخر النهاردة.");
+      else toast("تم تسجيل الحضور ✅");
+      render();
+    }, function(e){
+      S.busy = false;
+      S.banner = { kind:"red", text: (e && e.code ? geoMsg(e) : "مفيش نت. جرب تاني.") };
+      render();
+    });
+  }
+
+  function doCheckOut(){
+    if (S.busy) return;
+    S.busy = true; S.banner = null; render();
+    getPos().then(function(p){
+      return rpc("att_check_out", { p_rest: RID, p_emp: S.emp.id, p_pin: S.emp.pin, p_lat: p.lat, p_lon: p.lon });
+    }).then(function(r){
+      S.busy = false;
+      if (!r || !r.ok){
+        S.banner = { kind:"red", text: r && r.error === "not_in" ? "إنت مش مسجل حضور أصلاً." : "مش عارف أسجل الانصراف. جرب تاني." };
+        render(); return;
+      }
+      if (r.state) S.empState = r.state;
+      toast("تم تسجيل الانصراف ✅");
+      render();
+    }, function(e){
+      S.busy = false;
+      S.banner = { kind:"red", text: (e && e.code ? geoMsg(e) : "مفيش نت. جرب تاني.") };
+      render();
+    });
+  }
+
+  function pingOnce(){
+    if (!S.emp || !S.empState || !S.empState.open) return;
+    getPos().then(function(p){
+      return rpc("att_ping", { p_rest: RID, p_emp: S.emp.id, p_pin: S.emp.pin, p_lat: p.lat, p_lon: p.lon });
+    }).then(function(r){
+      if (r && r.ok && r.inside === false){
+        S.banner = { kind:"red", text:"إنت بعيد عن المطعم دلوقتي (حوالي " + r.distance_m + " متر). صاحب المطعم اتبعتله تنبيه." };
+        render();
+      } else if (r && r.ok && r.inside && S.banner && S.banner.text && S.banner.text.indexOf("بعيد") === 0){
+        S.banner = null; render();
+      }
+    }, function(){});
+  }
+  var pingTimer = null;
+  function startPing(){
+    if (pingTimer) clearInterval(pingTimer);
+    pingTimer = setInterval(function(){
+      if (document.visibilityState === "visible") pingOnce();
+    }, 180000);
+  }
+
+  function requestAdvance(egp, reason){
+    var cents = Math.round(Number(egp) * 100);
+    if (!cents || cents < 1000){ toast("أقل مبلغ للسلفة 10 جنيه."); return; }
+    S.busy = true; render();
+    rpc("att_advance", { p_rest: RID, p_emp: S.emp.id, p_pin: S.emp.pin, p_amount: cents, p_reason: reason || "" })
+      .then(function(r){
+        S.busy = false; S.sheet = null;
+        if (!r || !r.ok){ toast("مش عارف أبعت الطلب. جرب تاني."); return; }
+        if (r.state) S.empState = r.state;
+        toast("طلب السلفة وصل لصاحب المطعم.");
+        render();
+      }, function(){ S.busy = false; toast("مفيش نت. جرب تاني."); });
+  }
+
+  function ownerLogin(pin){
+    S.busy = true; S.banner = null; render();
+    rpc("att_owner_state", { p_rest: RID, p_pin: pin }).then(function(st){
+      S.busy = false;
+      if (!st || !st.ok){ S.banner = "الرقم السري غلط."; render(); return; }
+      S.own = pin; S.ownState = st;
+      save(LS_OWN, { pin: pin });
+      go("owner");
+      S.tab = "now";
+    }, function(){ S.busy = false; toast("مفيش نت. جرب تاني."); });
+  }
+
+  function refreshOwner(silent){
+    if (!S.own) return Promise.resolve();
+    if (!silent){ S.busy = true; render(); }
+    return rpc("att_owner_state", { p_rest: RID, p_pin: S.own }).then(function(st){
+      S.busy = false;
+      if (st && st.ok){ S.ownState = st; render(); }
+      else if (!silent){ S.own = null; S.ownState = null; drop(LS_OWN); go("home"); toast("الرقم السري اتغير. ادخل تاني."); }
+      else render();
+    }, function(){ S.busy = false; if (!silent) toast("مفيش نت. جرب تاني."); });
+  }
+
+  function ownerCall(fn, args, okMsg){
+    S.busy = true; render();
+    return rpc(fn, args).then(function(st){
+      S.busy = false;
+      if (!st || st.ok === false){
+        toast(st && st.error === "pin" ? "الـ PIN لازم 4 أرقام." : "مش عارف أحفظ. جرب تاني.");
+        render(); return;
+      }
+      S.ownState = st;
+      S.sheet = null;
+      if (okMsg) toast(okMsg);
+      render();
+    }, function(){ S.busy = false; toast("مفيش نت. جرب تاني."); render(); });
+  }
+
+  /* ---------- render ---------- */
+  function header(){
+    var name = S.ownState && S.ownState.rest ? S.ownState.rest.name : (S.empState && S.empState.rest ? S.empState.rest.name : "حضور");
+    return '<div class="top"><div class="t">' + esc(name) + '</div>' +
+      '<div class="muted">' + esc(todayName()) + '</div></div>';
+  }
+
+  function renderHome(){
+    var h = '<div class="hero"><div class="logo">حضور</div>' +
+      '<div class="sub">تسجيل حضور وانصراف الموظفين وراتب الشهر</div></div>';
+    h += '<button class="big green" data-act="emp">أنا موظف</button>';
+    h += '<button class="big ghost" data-act="owner">أنا صاحب المطعم</button>';
+    h += '<p class="note">الصفحة بتعرف مكانك وقت الحضور والانصراف، وكل تلات دقايق وهي مفتوحة. ' +
+      'لو قفلت الصفحة مابنعرفش مكانك، بس بنعرف ساعة الحضور والانصراف.</p>';
+    return h;
+  }
+
+  function renderEmpPick(){
+    var h = '<div class="top"><button class="btn ghost small" data-act="home">رجوع</button>' +
+      '<div class="t">مين إنت؟</div><div style="width:58px"></div></div>';
+    if (!S.emps) return h + '<p class="muted">بجيب الأسماء…</p>';
+    if (!S.emps.length) return h + '<div class="card">لسه مفيش موظفين متسجلين. قول لصاحب المطعم يضيفك.</div>';
+    var q = S.q || "";
+    h += '<input id="q" placeholder="دوّر على اسمك" value="' + esc(q) + '" autocomplete="off">';
+    h += '<div style="height:10px"></div>';
+    var list = S.emps.filter(function(e){ return !q || e.name.indexOf(q) > -1; });
+    list.forEach(function(e){
+      h += '<button class="name-row" data-act="pick" data-id="' + esc(e.id) + '"><span>' + esc(e.name) +
+        (e.job ? '<small>' + esc(e.job) + '</small>' : '') + '</span><span>›</span></button>';
+    });
+    if (!list.length) h += '<p class="muted">مفيش اسم بالشكل ده.</p>';
+    return h;
+  }
+
+  function renderEmpPin(){
+    var h = '<div class="top"><button class="btn ghost small" data-act="emp">رجوع</button><div class="t">الرقم السري</div><div style="width:58px"></div></div>';
+    h += '<div class="card"><p class="muted" style="margin:0 0 6px">اكتب الرقم السري بتاع ' + esc(S.pickName || "") + '</p>';
+    h += '<input id="pin" class="pin" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">';
+    if (S.banner) h += '<div class="alert red" style="margin-top:10px">' + esc(S.banner) + '</div>';
+    h += '<button class="big green" data-act="doEmpLogin" ' + (S.busy ? "disabled" : "") + '>' +
+      (S.busy ? 'لحظة…<span class="spin"></span>' : 'دخول') + '</button></div>';
+    return h;
+  }
+
+  function renderEmp(){
+    var st = S.empState;
+    if (!st) return '<p class="muted">لحظة…</p>';
+    var h = header();
+    var open = st.open;
+    h += '<div class="status">';
+    if (open){
+      h += '<div class="st">إنت حاضر من</div><div class="clock">' + esc(clock(open.since)) + '</div>' +
+        '<div class="muted">ساعات النهاردة: ' + hm(st.today_min) + '</div>';
+    } else {
+      h += '<div class="st">إنت مش حاضر دلوقتي</div><div class="clock">—</div>' +
+        '<div class="muted">ساعات النهاردة: ' + hm(st.today_min) + '</div>';
+    }
+    h += '</div>';
+
+    if (S.banner) h += '<div class="alert ' + (S.banner.kind || "") + '">' + esc(S.banner.text) + '</div>';
+    if (open && open.left_area) h += '<div class="alert red">إنت بعيد عن المطعم. صاحب المطعم عنده تنبيه بكده.</div>';
+
+    if (open){
+      h += '<button class="big red" data-act="out" ' + (S.busy ? "disabled" : "") + '>' +
+        (S.busy ? 'لحظة…<span class="spin"></span>' : 'انصراف') + '</button>';
+    } else {
+      h += '<button class="big green" data-act="in" ' + (S.busy ? "disabled" : "") + '>' +
+        (S.busy ? 'بحدد مكانك…<span class="spin"></span>' : 'حضور') + '</button>';
+    }
+
+    h += '<div class="stats">' +
+      '<div class="stat"><div class="k">ساعات الشهر</div><div class="v">' + hm(st.month_min) + '</div></div>' +
+      '<div class="stat"><div class="k">راتب الشهر</div><div class="v">' + money(st.salary_cents) + '</div></div>' +
+      '<div class="stat"><div class="k">السلف الماخودة</div><div class="v">' + money(st.adv_cents) + '</div></div>' +
+      '<div class="stat"><div class="k">الباقي من الراتب</div><div class="v">' + money(Math.max(0, st.salary_cents - st.adv_cents)) + '</div></div>' +
+      '</div>';
+
+    if (st.pending > 0) h += '<div class="alert" style="margin-top:12px">عندك ' + st.pending + ' طلب سلفة مستني موافقة صاحب المطعم.</div>';
+
+    h += '<button class="big ghost" data-act="advSheet">طلب سلفة</button>';
+    h += '<button class="btn ghost small" data-act="refreshEmp">تحديث الأرقام</button>';
+    h += '<p class="note">مكانك بيتشيك عليه وقت الحضور والانصراف، وكل تلات دقايق والصفحة مفتوحة. ' +
+      'لو قفلت الصفحة أو قفلت الموبايل، مابنعرفش مكانك.</p>';
+    return h;
+  }
+
+  function renderOwnerPin(){
+    var h = '<div class="top"><button class="btn ghost small" data-act="home">رجوع</button><div class="t">صاحب المطعم</div><div style="width:58px"></div></div>';
+    h += '<div class="card"><p class="muted" style="margin:0 0 6px">اكتب رقمك السري</p>' +
+      '<input id="opin" class="pin" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••••">';
+    if (S.banner) h += '<div class="alert red" style="margin-top:10px">' + esc(S.banner) + '</div>';
+    h += '<button class="big green" data-act="doOwnerLogin" ' + (S.busy ? "disabled" : "") + '>' +
+      (S.busy ? 'لحظة…<span class="spin"></span>' : 'دخول') + '</button></div>';
+    return h;
+  }
+
+  function lateCutoffMin(){
+    var r = S.ownState.rest;
+    var parts = String(r.shift_start || "10:00").split(":");
+    return Number(parts[0]) * 60 + Number(parts[1]) + Number(r.grace_min || 0);
+  }
+  function nowCairoMin(){
+    try{
+      var s = new Date().toLocaleTimeString("en-GB",{hour12:false,timeZone:"Africa/Cairo"});
+      var p = s.split(":");
+      return Number(p[0]) * 60 + Number(p[1]);
+    }catch(e){ var d = new Date(); return d.getHours()*60 + d.getMinutes(); }
+  }
+
+  function tabNow(){
+    var st = S.ownState, h = "";
+    var here = st.emps.filter(function(e){ return e.open_since; });
+    var away = here.filter(function(e){ return e.left_area; });
+    var late = st.emps.filter(function(e){ return e.late_today; });
+    var cutoff = lateCutoffMin(), now = nowCairoMin();
+    var missing = st.emps.filter(function(e){ return !e.came_today && now > cutoff; });
+
+    if (away.length) h += '<div class="alert red">⚠ ' + away.map(function(e){ return esc(e.name); }).join("، ") + ' بعدوا عن المطعم وهم حاضرين.</div>';
+    if (missing.length) h += '<div class="alert">⏰ ' + missing.map(function(e){ return esc(e.name); }).join("، ") + ' لسه مجاش النهاردة.</div>';
+
+    h += '<h2>حاضرين دلوقتي (' + here.length + ')</h2>';
+    if (!here.length) h += '<div class="item"><div class="m">مفيش حد حاضر دلوقتي.</div></div>';
+    here.sort(function(a,b){ return new Date(a.open_since) - new Date(b.open_since); }).forEach(function(e){
+      h += '<div class="item"><div class="row between"><div><div class="t">' + esc(e.name) + '</div>' +
+        '<div class="m">من ' + esc(clock(e.open_since)) + ' • ' + hm(e.today_min) + ' النهاردة</div></div>' +
+        '<div>' + (e.left_area ? '<span class="pill red">بعيد</span>' : '<span class="pill">حاضر</span>') + '</div></div></div>';
+    });
+
+    if (late.length){
+      h += '<h2>متأخرين النهاردة</h2>';
+      late.forEach(function(e){
+        h += '<div class="item"><div class="row between"><div class="t">' + esc(e.name) + '</div><span class="pill warn">متأخر</span></div></div>';
+      });
+    }
+
+    h += '<h2>التنبيهات</h2>';
+    var alerts = (st.alerts || []).slice(0, 12);
+    if (!alerts.length) h += '<div class="item"><div class="m">مفيش تنبيهات.</div></div>';
+    alerts.forEach(function(a){
+      h += '<div class="item"><div class="row between"><div class="t">' + esc(a.body) + '</div>' +
+        '<div class="m">' + esc(ago(a.created_at)) + '</div></div></div>';
+    });
+    h += '<button class="btn ghost small" data-act="refreshOwner">تحديث</button>';
+    return h;
+  }
+
+  function tabEmps(){
+    var st = S.ownState, h = "";
+    h += '<button class="big" data-act="addSheet">+ إضافة موظف</button>';
+    h += '<h2>الموظفين (' + st.emps.length + ')</h2>';
+    if (!st.emps.length) h += '<div class="item"><div class="m">لسه مفيش موظفين. اضغط «إضافة موظف».</div></div>';
+    st.emps.forEach(function(e){
+      var sal = Math.round((e.month_min/60) * e.rate_cents);
+      h += '<div class="item"><div class="row between"><div><div class="t">' + esc(e.name) +
+        (e.job ? ' <span class="pill grey">' + esc(e.job) + '</span>' : '') + '</div>' +
+        '<div class="m">' + money(e.rate_cents) + ' / ساعة • الشهر: ' + hm(e.month_min) + '</div>' +
+        '<div class="m">راتب: ' + money(sal) + ' • سلف: ' + money(e.adv_cents) + ' • الباقي: ' + money(Math.max(0, sal - e.adv_cents)) + '</div></div>' +
+        '<button class="btn ghost small" data-act="editSheet" data-id="' + esc(e.id) + '">تعديل</button></div></div>';
+    });
+    return h;
+  }
+
+  function tabAdv(){
+    var st = S.ownState, h = "";
+    var pend = (st.advances || []).filter(function(a){ return a.status === "pending"; });
+    var done = (st.advances || []).filter(function(a){ return a.status !== "pending"; });
+    h += '<h2>طلبات مستنية (' + pend.length + ')</h2>';
+    if (!pend.length) h += '<div class="item"><div class="m">مفيش طلبات مستنية.</div></div>';
+    pend.forEach(function(a){
+      h += '<div class="item"><div class="t">' + esc(a.emp_name) + ' • ' + money(a.amount_cents) + '</div>' +
+        (a.reason ? '<div class="m">' + esc(a.reason) + '</div>' : '') +
+        '<div class="m">' + esc(ago(a.created_at)) + '</div>' +
+        '<div class="grid2" style="margin-top:8px">' +
+        '<button class="btn green" data-act="approve" data-id="' + esc(a.id) + '">موافقة</button>' +
+        '<button class="btn red" data-act="decline" data-id="' + esc(a.id) + '">رفض</button></div></div>';
+    });
+    if (done.length){
+      h += '<h2>طلبات قديمة</h2>';
+      done.forEach(function(a){
+        h += '<div class="item"><div class="row between"><div><div class="t">' + esc(a.emp_name) + ' • ' + money(a.amount_cents) + '</div>' +
+          '<div class="m">' + esc(ago(a.created_at)) + '</div></div>' +
+          '<span class="pill ' + (a.status === "approved" ? "" : "grey") + '">' + (a.status === "approved" ? "اتوافق" : "اترفض") + '</span></div></div>';
+      });
+    }
+    return h;
+  }
+
+  function tabSet(){
+    var r = S.ownState.rest, h = "";
+    h += '<div class="card"><h3 style="margin:0 0 6px">مكان المطعم</h3>';
+    if (r.lat && r.lon){
+      h += '<div class="muted">محفوظ: ' + r.lat.toFixed(5) + ' , ' + r.lon.toFixed(5) + '</div>';
+      h += '<a class="btn ghost small" style="display:inline-block;text-decoration:none;margin-top:8px" target="_blank" rel="noopener" ' +
+        'href="https://maps.google.com/?q=' + r.lat + ',' + r.lon + '">شوفه على الخريطة</a>';
+    } else {
+      h += '<div class="alert">لسه محددتش مكان المطعم. الحضور مش هيشتغل غير لما تحدد المكان.</div>';
+    }
+    h += '<button class="big" data-act="setPlace" ' + (S.busy ? "disabled" : "") + '>حدد مكان المطعم من هنا</button>';
+    h += '<p class="note">قف عند باب المطعم واضغط الزرار. النطاق الحالي: ' + (r.radius_m || 150) + ' متر.</p></div>';
+
+    h += '<div class="card"><h3 style="margin:0 0 6px">الإعدادات</h3>' +
+      '<label>اسم المكان</label><input id="sName" value="' + esc(r.name || "") + '">' +
+      '<label>ميعاد بداية الشغل</label><input id="sStart" type="time" value="' + esc(String(r.shift_start || "10:00").slice(0,5)) + '">' +
+      '<label>سماح التأخير (دقايق)</label><input id="sGrace" type="tel" inputmode="numeric" value="' + esc(r.grace_min || 15) + '">' +
+      '<label>نطاق المكان (متر)</label><input id="sRadius" type="tel" inputmode="numeric" value="' + esc(r.radius_m || 150) + '">' +
+      '<button class="big" data-act="saveSettings" ' + (S.busy ? "disabled" : "") + '>حفظ الإعدادات</button></div>';
+
+    h += '<div class="card"><h3 style="margin:0 0 6px">الرقم السري بتاعك</h3>' +
+      '<label>الرقم السري الجديد</label><input id="newPin" type="tel" inputmode="numeric" maxlength="8" placeholder="4 أرقام أو أكتر">' +
+      '<button class="big ghost" data-act="changePin">تغيير الرقم السري</button></div>';
+
+    h += '<button class="btn ghost small" data-act="ownerOut">خروج</button>';
+    return h;
+  }
+
+  function renderOwner(){
+    if (!S.ownState) return '<p class="muted">لحظة…</p>';
+    var h = header();
+    if (S.busy) h += '<div class="muted">بحدث…</div>';
+    if (S.tab === "now") h += tabNow();
+    else if (S.tab === "emps") h += tabEmps();
+    else if (S.tab === "adv") h += tabAdv();
+    else h += tabSet();
+
+    h += '<div class="nav">' +
+      navBtn("now","الحاضرين","◉") + navBtn("emps","الموظفين","☰") +
+      navBtn("adv","السلف","₤") + navBtn("set","الإعدادات","⚙") + '</div>';
+    return h;
+  }
+  function navBtn(id, label, icon){
+    var pend = 0;
+    if (id === "adv" && S.ownState) pend = (S.ownState.advances || []).filter(function(a){ return a.status === "pending"; }).length;
+    return '<button class="' + (S.tab === id ? "on" : "") + '" data-act="tab" data-tab="' + id + '"><b>' + icon + '</b>' +
+      label + (pend ? ' (' + pend + ')' : '') + '</button>';
+  }
+
+  function renderSheet(){
+    if (!S.sheet) return "";
+    var h = '<div class="sheet" data-act="closeSheet"><div class="in" data-stop="1">';
+    if (S.sheet === "adv"){
+      h += '<h3>طلب سلفة</h3><label>المبلغ بالجنيه</label>' +
+        '<input id="advAmount" type="tel" inputmode="decimal" placeholder="مثال: 500">' +
+        '<label>سبب السلفة (اختياري)</label><input id="advReason" placeholder="مثال: مصاريف مدرسة">' +
+        '<button class="big green" data-act="sendAdv" ' + (S.busy ? "disabled" : "") + '>ابعت الطلب</button>' +
+        '<button class="btn ghost" style="width:100%" data-act="closeSheet">إلغاء</button>';
+    } else if (S.sheet === "add"){
+      h += '<h3>إضافة موظف</h3><label>الاسم</label><input id="eName" placeholder="اسم الموظف">' +
+        '<label>الوظيفة</label><input id="eJob" placeholder="مثال: ويتر">' +
+        '<label>أجر الساعة بالجنيه</label><input id="eRate" type="tel" inputmode="decimal" placeholder="مثال: 30">' +
+        '<label>الرقم السري (4 أرقام)</label><input id="ePin" type="tel" inputmode="numeric" maxlength="4" placeholder="••••">' +
+        '<button class="big green" data-act="saveNew" ' + (S.busy ? "disabled" : "") + '>حفظ</button>' +
+        '<button class="btn ghost" style="width:100%" data-act="closeSheet">إلغاء</button>';
+    } else if (S.sheet === "edit"){
+      var e = (S.ownState.emps || []).filter(function(x){ return x.id === S.sheetId; })[0];
+      if (e){
+        h += '<h3>تعديل ' + esc(e.name) + '</h3><label>الاسم</label><input id="eName" value="' + esc(e.name) + '">' +
+          '<label>الوظيفة</label><input id="eJob" value="' + esc(e.job || "") + '">' +
+          '<label>أجر الساعة بالجنيه</label><input id="eRate" type="tel" inputmode="decimal" value="' + (e.rate_cents/100) + '">' +
+          '<label>رقم سري جديد (سيبه فاضي لو مش عايز تغيره)</label><input id="ePin" type="tel" inputmode="numeric" maxlength="4" placeholder="••••">' +
+          '<button class="big green" data-act="saveEdit" data-id="' + esc(e.id) + '">حفظ</button>' +
+          '<button class="big red" data-act="removeEmp" data-id="' + esc(e.id) + '">حذف الموظف</button>' +
+          '<button class="btn ghost" style="width:100%" data-act="closeSheet">إلغاء</button>';
+      }
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  function render(){
+    var h = "";
+    if (S.screen === "home") h = renderHome();
+    else if (S.screen === "empPick") h = renderEmpPick();
+    else if (S.screen === "empPin") h = renderEmpPin();
+    else if (S.screen === "emp") h = renderEmp();
+    else if (S.screen === "ownerPin") h = renderOwnerPin();
+    else if (S.screen === "owner") h = renderOwner();
+    h += renderSheet();
+    if (S.toast) h += '<div class="toast">' + esc(S.toast) + '</div>';
+    app.innerHTML = h;
+    var pinEl = document.getElementById("pin") || document.getElementById("opin");
+    if (pinEl) pinEl.focus();
+    var qEl = document.getElementById("q");
+    if (qEl && S.qFocus){ qEl.focus(); S.qFocus = false; }
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function(ev){
+    var stop = ev.target.closest ? ev.target.closest("[data-stop]") : null;
+    if (stop && !ev.target.closest("[data-act]")) return;
+    var el = ev.target.closest ? ev.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    if (act === "closeSheet" && ev.target.closest("[data-stop]") && ev.target.getAttribute("data-act") !== "closeSheet") return;
+
+    if (act === "emp"){ openEmployeePick(); }
+    else if (act === "owner"){ go("ownerPin"); }
+    else if (act === "home"){ go("home"); }
+    else if (act === "pick"){
+      var id = el.getAttribute("data-id");
+      S.pickId = id;
+      S.pickName = (S.emps || []).filter(function(e){ return e.id === id; })[0].name;
+      S.banner = null;
+      go("empPin");
+    }
+    else if (act === "doEmpLogin"){
+      var v = (document.getElementById("pin").value || "").replace(/[^0-9]/g, "");
+      if (v.length !== 4){ S.banner = "الرقم السري 4 أرقام."; render(); return; }
+      empLogin(S.pickId, S.pickName, v);
+    }
+    else if (act === "in"){ doCheckIn(); }
+    else if (act === "out"){ doCheckOut(); }
+    else if (act === "refreshEmp"){ refreshEmp(); toast("بحدث…"); }
+    else if (act === "advSheet"){ S.sheet = "adv"; render(); }
+    else if (act === "sendAdv"){
+      var amt = (document.getElementById("advAmount").value || "").replace(/[^0-9.]/g, "");
+      var why = (document.getElementById("advReason").value || "");
+      requestAdvance(amt, why);
+    }
+    else if (act === "doOwnerLogin"){
+      var p = (document.getElementById("opin").value || "").replace(/[^0-9]/g, "");
+      if (p.length < 4){ S.banner = "اكتب الرقم السري كامل."; render(); return; }
+      ownerLogin(p);
+    }
+    else if (act === "tab"){ S.tab = el.getAttribute("data-tab"); render(); if (S.tab === "now") refreshOwner(true); }
+    else if (act === "refreshOwner"){ refreshOwner(false); }
+    else if (act === "approve" || act === "decline"){
+      ownerCall("att_owner_decide", { p_rest: RID, p_pin: S.own, p_adv: el.getAttribute("data-id"), p_ok: act === "approve" },
+        act === "approve" ? "اتوافق على السلفة." : "اترفضت السلفة.");
+    }
+    else if (act === "addSheet"){ S.sheet = "add"; render(); }
+    else if (act === "editSheet"){ S.sheet = "edit"; S.sheetId = el.getAttribute("data-id"); render(); }
+    else if (act === "saveNew"){
+      var nm = document.getElementById("eName").value || "";
+      var jb = document.getElementById("eJob").value || "";
+      var rt = Math.round(Number((document.getElementById("eRate").value || "0").replace(/[^0-9.]/g, "")) * 100);
+      var pn = (document.getElementById("ePin").value || "").replace(/[^0-9]/g, "");
+      if (!nm.trim()){ toast("اكتب اسم الموظف."); return; }
+      if (pn.length !== 4){ toast("الرقم السري لازم 4 أرقام."); return; }
+      ownerCall("att_owner_add_emp", { p_rest: RID, p_pin: S.own, p_name: nm, p_job: jb, p_rate: rt, p_emp_pin: pn }, "اتضاف الموظف.");
+    }
+    else if (act === "saveEdit"){
+      var id2 = el.getAttribute("data-id");
+      var nm2 = document.getElementById("eName").value || "";
+      var jb2 = document.getElementById("eJob").value || "";
+      var rt2 = Math.round(Number((document.getElementById("eRate").value || "0").replace(/[^0-9.]/g, "")) * 100);
+      var pn2 = (document.getElementById("ePin").value || "").replace(/[^0-9]/g, "");
+      ownerCall("att_owner_update_emp", { p_rest: RID, p_pin: S.own, p_emp: id2, p_name: nm2, p_job: jb2, p_rate: rt2, p_emp_pin: pn2, p_active: true }, "اتحفظ.");
+    }
+    else if (act === "removeEmp"){
+      var id3 = el.getAttribute("data-id");
+      if (!confirm("تحذف الموظف ده؟ حضوره القديم هيفضل محفوظ في السجلات.")) return;
+      ownerCall("att_owner_update_emp", { p_rest: RID, p_pin: S.own, p_emp: id3, p_name: null, p_job: null, p_rate: null, p_emp_pin: null, p_active: false }, "اتحذف الموظف.");
+    }
+    else if (act === "setPlace"){
+      S.busy = true; render();
+      getPos().then(function(p){
+        return ownerCall("att_owner_save_settings", { p_rest: RID, p_pin: S.own, p_name: null, p_shift_start: null,
+          p_grace: null, p_lat: p.lat, p_lon: p.lon, p_radius: null }, "اتحفظ مكان المطعم.");
+      }, function(e){ S.busy = false; toast(geoMsg(e)); render(); });
+    }
+    else if (act === "saveSettings"){
+      var nm3 = document.getElementById("sName").value || "";
+      var st3 = document.getElementById("sStart").value || "";
+      var gr3 = Number((document.getElementById("sGrace").value || "").replace(/[^0-9]/g, ""));
+      var rd3 = Number((document.getElementById("sRadius").value || "").replace(/[^0-9]/g, ""));
+      ownerCall("att_owner_save_settings", { p_rest: RID, p_pin: S.own, p_name: nm3, p_shift_start: st3,
+        p_grace: gr3 || null, p_lat: null, p_lon: null, p_radius: rd3 || null }, "اتحفظت الإعدادات.");
+    }
+    else if (act === "changePin"){
+      var np = (document.getElementById("newPin").value || "").replace(/[^0-9]/g, "");
+      if (np.length < 4){ toast("الرقم السري 4 أرقام على الأقل."); return; }
+      S.busy = true; render();
+      rpc("att_owner_set_pin", { p_rest: RID, p_old: S.own, p_new: np }).then(function(r){
+        S.busy = false;
+        if (r && r.ok){ S.own = np; save(LS_OWN, { pin: np }); toast("اتغير الرقم السري."); }
+        else toast("مش عارف أغير الرقم.");
+        render();
+      }, function(){ S.busy = false; toast("مفيش نت."); render(); });
+    }
+    else if (act === "ownerOut"){ S.own = null; S.ownState = null; drop(LS_OWN); go("home"); }
+    else if (act === "closeSheet"){ S.sheet = null; render(); }
+  });
+
+  document.addEventListener("input", function(ev){
+    if (ev.target.id === "q"){
+      S.q = ev.target.value; S.qFocus = true;
+      render();
+      var q = document.getElementById("q");
+      if (q){ q.setSelectionRange(q.value.length, q.value.length); }
+    }
+  });
+
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter"){
+      var id = ev.target.id;
+      if (id === "pin"){ ev.preventDefault(); var b = document.querySelector('[data-act="doEmpLogin"]'); if (b) b.click(); }
+      if (id === "opin"){ ev.preventDefault(); var b2 = document.querySelector('[data-act="doOwnerLogin"]'); if (b2) b2.click(); }
+    }
+  });
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible"){
+      if (S.screen === "emp" && S.empState && S.empState.open) pingOnce();
+      if (S.screen === "owner") refreshOwner(true);
+    }
+  });
+
+  /* ---------- boot ---------- */
+  (function boot(){
+    var saved = load(LS_EMP);
+    var savedOwn = load(LS_OWN);
+    if (saved && saved.id && saved.pin){
+      rpc("att_emp_state", { p_rest: RID, p_emp: saved.id, p_pin: saved.pin }).then(function(st){
+        if (st && st.ok){
+          S.emp = { id: saved.id, name: st.name, pin: saved.pin };
+          S.empState = st; S.screen = "emp";
+          startPing();
+        }
+        render();
+      }, function(){ render(); });
+    } else if (savedOwn && savedOwn.pin){
+      rpc("att_owner_state", { p_rest: RID, p_pin: savedOwn.pin }).then(function(st){
+        if (st && st.ok){ S.own = savedOwn.pin; S.ownState = st; S.screen = "owner"; }
+        render();
+      }, function(){ render(); });
+    }
+    render();
+  })();
+
+})();
+</script>
+</body>
+</html>
