@@ -128,23 +128,28 @@
     if (h === 0) return m + " د";
     return h + " س" + (m ? " " + m + " د" : "");
   }
+  function dist(m){
+    m = Number(m) || 0;
+    if (m >= 1000) return (Math.round(m/100)/10).toLocaleString("en-US",{maximumFractionDigits:1}) + " كم";
+    return Math.round(m) + " متر";
+  }
   function clock(iso){
     if (!iso) return "";
     try{
-      return new Date(iso).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit",hour12:true,timeZone:"Africa/Cairo"});
+      return new Date(iso).toLocaleTimeString("ar-EG-u-nu-latn",{hour:"2-digit",minute:"2-digit",hour12:true,timeZone:"Africa/Cairo"});
     }catch(e){ return ""; }
   }
   function ago(iso){
     if (!iso) return "";
     var d = Math.floor((Date.now() - new Date(iso).getTime())/60000);
     if (d < 1) return "دلوقتي";
-    if (d < 60) return "من " + d + " دقيقة";
+    if (d < 60) return "من " + d + (d >= 3 && d <= 10 ? " دقايق" : " دقيقة");
     var h = Math.floor(d/60);
     if (h < 24) return "من " + h + " ساعة";
     return "من " + Math.floor(h/24) + " يوم";
   }
   function todayName(){
-    try{ return new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",timeZone:"Africa/Cairo"}); }
+    try{ return new Date().toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",timeZone:"Africa/Cairo"}); }
     catch(e){ return ""; }
   }
 
@@ -237,7 +242,7 @@
     }).then(function(r){
       S.busy = false;
       if (!r || !r.ok){
-        if (r && r.error === "far") S.banner = { kind:"red", text:"إنت بعيد عن المطعم بحوالي " + r.distance_m + " متر. لازم تكون جوه " + r.radius_m + " متر عشان تسجل حضور." };
+        if (r && r.error === "far") S.banner = { kind:"red", text:"إنت بعيد عن المطعم بحوالي " + dist(r.distance_m) + ". لازم تكون جوه " + dist(r.radius_m) + " من المطعم عشان تسجل حضور." };
         else if (r && r.error === "no_place") S.banner = { kind:"red", text:"صاحب المطعم لسه محددش مكان المطعم على الخريطة." };
         else if (r && r.error === "bad") S.banner = { kind:"red", text:"الرقم السري غلط." };
         else S.banner = { kind:"red", text:"مش عارف أسجل الحضور دلوقتي. جرب تاني." };
@@ -282,7 +287,7 @@
       return rpc("att_ping", { p_rest: RID, p_emp: S.emp.id, p_pin: S.emp.pin, p_lat: p.lat, p_lon: p.lon });
     }).then(function(r){
       if (r && r.ok && r.inside === false){
-        S.banner = { kind:"red", text:"إنت بعيد عن المطعم دلوقتي (حوالي " + r.distance_m + " متر). صاحب المطعم اتبعتله تنبيه." };
+        S.banner = { kind:"red", text:"إنت بعيد عن المطعم دلوقتي (حوالي " + dist(r.distance_m) + "). صاحب المطعم اتبعتله تنبيه." };
         render();
       } else if (r && r.ok && r.inside && S.banner && S.banner.text && S.banner.text.indexOf("بعيد") === 0){
         S.banner = null; render();
@@ -466,8 +471,8 @@
     var cutoff = lateCutoffMin(), now = nowCairoMin();
     var missing = st.emps.filter(function(e){ return !e.came_today && now > cutoff; });
 
-    if (away.length) h += '<div class="alert red">⚠ ' + away.map(function(e){ return esc(e.name); }).join("، ") + ' بعدوا عن المطعم وهم حاضرين.</div>';
-    if (missing.length) h += '<div class="alert">⏰ ' + missing.map(function(e){ return esc(e.name); }).join("، ") + ' لسه مجاش النهاردة.</div>';
+    if (away.length) h += '<div class="alert red">⚠ برّه نطاق المطعم وهو حاضر: ' + away.map(function(e){ return esc(e.name); }).join("، ") + '</div>';
+    if (missing.length) h += '<div class="alert">⏰ لسه مجاش النهاردة: ' + missing.map(function(e){ return esc(e.name); }).join("، ") + '</div>';
 
     h += '<h2>حاضرين دلوقتي (' + here.length + ')</h2>';
     if (!here.length) h += '<div class="item"><div class="m">مفيش حد حاضر دلوقتي.</div></div>';
@@ -575,7 +580,7 @@
 
     h += '<div class="nav">' +
       navBtn("now","الحاضرين","◉") + navBtn("emps","الموظفين","☰") +
-      navBtn("adv","السلف","₤") + navBtn("set","الإعدادات","⚙") + '</div>';
+      navBtn("adv","السلف","💵") + navBtn("set","الإعدادات","⚙") + '</div>';
     return h;
   }
   function navBtn(id, label, icon){
